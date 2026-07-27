@@ -1,0 +1,24 @@
+:root {
+  --dark-bg: #0f172a;
+  --dark-panel: #1e293b;
+  --accent: #38bdf8;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: #f3f4f6;
+  font-family: 'Inter', 'Roboto', 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
