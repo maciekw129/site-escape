@@ -7,10 +7,31 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  ADMIN
+  GAME_MASTER
+}
+
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum SessionStatus {
+  CREATED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model GameSession {
+  id          String        @id @default(uuid())
+  status      SessionStatus @default(CREATED)
+  startTime   DateTime?
+  endTime     DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 }
